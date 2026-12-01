@@ -60,7 +60,7 @@
    <div class= "d-flex justify-content-between">
 
  <h1> All Products </h1>
-      <button type="button"  class="btn-solid theme-accent"><a href="{{ route("Products.create") }}"> Add a Product </a></button>
+      <button type="button"  class="btn-solid theme-accent"><a href="{{ route("Pvroducts.create") }}"> Add a Product </a></button>
    </div>
     @if (session('success'))
             <div class="alert theme-success" role="alert">
