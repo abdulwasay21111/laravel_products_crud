@@ -11,7 +11,7 @@
 
 <body>
     <nav class="navbar md:navbar-expand bg-1">
-        <div class="container-fluid">
+        <div class="container">
             <a class="navbar-brand" href="#">Navbar</a>
             <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer"
                 data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-label="Toggle navigation">
@@ -74,6 +74,7 @@
                 <th scope="col">Product Name</th>
                 <th scope="col">Product Price</th>
                 <th scope="col">Product Desc</th>
+                <th scope="col">Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -84,13 +85,16 @@
                     <td>{{ $product->product_name }}</td>
                     <td>{{ $product->product_price }}</td>
                     <td>{{ $product->product_desc }}</td>
+                    <td>
+  <a class="btn-subtle theme-primary btn-sm" href="/product/view">View</a>
+    <a class="btn-subtle theme-alert btn-sm" href="/product/view">Edit</a>
+      <a class="btn-subtle theme-danger btn-sm" href="/product/view">Delete</a>
+                    </td>
                 </tr>
             @endforeach
         </tbody>
-    </table>
-    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous">
-    </script>
+</table>
+<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
 </body>
-
 </html>
