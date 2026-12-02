@@ -57,16 +57,17 @@
             </dialog>
         </div>
     </nav>
-   <div class= "d-flex justify-content-between">
+    <div class= "d-flex justify-content-between">
 
- <h1> All Products </h1>
-      <button type="button"  class="btn-solid theme-accent"><a href="{{ route("Pvroducts.create") }}"> Add a Product </a></button>
-   </div>
+        <h1> All Products </h1>
+        <button type="button" class="btn-solid theme-accent"><a href="{{ route('Products.create') }}"> Add a Product
+            </a></button>
+    </div>
     @if (session('success'))
-            <div class="alert theme-success" role="alert">
-                {{ session('success') }}
-            </div>
-        @endif
+        <div class="alert theme-success" role="alert">
+            {{ session('success') }}
+        </div>
+    @endif
     <table class="table">
         <thead>
             <tr>
@@ -86,15 +87,21 @@
                     <td>{{ $product->product_price }}</td>
                     <td>{{ $product->product_desc }}</td>
                     <td>
-  <a class="btn-subtle theme-primary btn-sm" href="/product/view">View</a>
-    <a class="btn-subtle theme-alert btn-sm" href="/product/view">Edit</a>
-      <a class="btn-subtle theme-danger btn-sm" href="/product/view">Delete</a>
+                        <a class="btn-subtle theme-primary btn-sm" href="/product/view">View</a>
+                        <a class="btn-subtle theme-alert btn-sm" href="{{ route('Products.edit-page', $product->id) }}">Edit</a>
+                        <form class="d-inline" method="post" action="{{ route('Products.delete', $product->id) }}">
+                            @csrf
+                            @method("DELETE")
+                            <button class="btn-subtle theme-danger btn-sm" >Delete</button>
+                        </form>
                     </td>
                 </tr>
             @endforeach
         </tbody>
-</table>
-<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
-integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+    </table>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous">
+    </script>
 </body>
+
 </html>
