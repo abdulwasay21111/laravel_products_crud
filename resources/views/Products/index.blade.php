@@ -57,7 +57,7 @@
             </dialog>
         </div>
     </nav>
-   <div class= "d-flex justify-content-between">
+   <div class= "d-flex justify-content-between container mb-5">
 
  <h1> All Products </h1>
       <button type="button"  class="btn-solid theme-accent"><a href="{{ route("Products.create") }}"> Add a Product </a></button>
@@ -67,7 +67,7 @@
                 {{ session('success') }}
             </div>
         @endif
-    <table class="table">
+    <table class="table container" border="2">
         <thead>
             <tr>
                 <th scope="col">Product ID</th>
